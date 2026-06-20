@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X-Ways Forensics Presentation</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Font: Inter -->
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+rel="stylesheet">
+<style>
+body {
+font-family: 'Inter', sans-serif;
+background-color: #f0f4f8; /* Light blue-gray background */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+margin: 0;
+padding: 20px;
+box-sizing: border-box;
+color: #333;
+}
+.slide-container {
+background-color: #ffffff;
+border-radius: 1rem; /* Rounded corners for the container */
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+padding: 2.5rem; /* Increased padding */
+max-width: 900px; /* Max width for slides */
+width: 100%;
+min-height: 500px; /* Minimum height for better presentation */
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+transition: opacity 0.5s ease-in-out;
+}
+.slide {
+width: 100%;
+height: 100%;
+display: none; /* Hidden by default */ text-align: center;
+opacity: 0;
+position: absolute; /* Position slides absolutely to stack them */
+top: 0;
+left: 0;
+}
+.slide.active {
+display: flex; /* Display when active */
+opacity: 1;
+position: relative; /* Take up space when active */
+}
+.slide-title {
+font-size: 3rem; /* Larger title font */
+font-weight: 700;
+color: #1a202c; /* Darker title color */
+margin-bottom: 1rem;
+line-height: 1.2;
+}
+.slide-subtitle {
+font-size: 1.75rem; /* Larger subtitle font */
+font-weight: 600;
+color: #4a5568; /* Grayish subtitle color */
+margin-bottom: 2rem;
+}
+.slide-content {
+font-size: 1.25rem; /* Larger content font */
+line-height: 1.7;
+margin-top: 1rem;
+}
+ul {
+list-style: none; /* Remove default bullet points */
+padding: 0;
+margin: 1.5rem 0;
+}
+li {
+margin-bottom: 0.75rem;
+padding-left: 1.5rem;
+position: relative;
+text-align: left; /* Align list items left */
+width: fit-content; /* Make list items fit content */
+max-width: 80%; /* Limit width for long items */
+}
+li::before {
+content: "•"; /* Custom bullet point */
+color: #4299e1; /* Blue bullet color */
+font-weight: bold;
+display: inline-block;
+width: 1.5rem; margin-left: -1.5rem;
+position: absolute;
+}
+.navigation-buttons {
+display: flex;
+gap: 1rem;
+margin-top: 2rem;
+}
+.nav-button {
+background-color: #4299e1; /* Blue button */
+color: white;
+padding: 0.75rem 2rem; /* Comfortable padding */
+border-radius: 0.75rem; /* More rounded buttons */
+font-weight: 600;
+font-size: 1.1rem;
+cursor: pointer;
+transition: background-color 0.3s ease, transform 0.2s ease;
+border: none;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.nav-button:hover {
+background-color: #3182ce; /* Darker blue on hover */
+transform: translateY(-2px);
+}
+.nav-button:disabled {
+background-color: #a0aec0; /* Gray when disabled */
+cursor: not-allowed;
+box-shadow: none;
+transform: none;
+}
+</style>
+</head>
+<body class="flex flex-col items-center justify-center p-5 bg-gray-100 min-h-screen">
+<div class="slide-container relative overflow-hidden">
+<!-- Slide 1 – Title Slide -->
+<div id="slide-1" class="slide active">
+<h1 class="slide-title">X-Ways Forensics</h1>
+<p class="slide-subtitle">Advanced Digital Investigation Tool</p>
+<p class="slide-content text-gray-600">Efficient. Precise. Forensically Sound.</p>
+</div>
+<!-- Slide 2 – Introduction -->
+<div id="slide-2" class="slide">
+<h2 class="slide-title">Introduction</h2>
+<ul class="slide-content">
+<li>Developed by X-Ways Software Technology AG, Germany</li>
+<li>Professional-grade digital forensic suite</li>
+<li>Known for speed, low resource usage, and deep analysis capabilities</li> <li>Used by law enforcement, corporate investigators, and cybersecurity
+experts</li>
+</ul>
+</div>
+<!-- Slide 3 – Key Capabilities -->
+<div id="slide-3" class="slide">
+<h2 class="slide-title">Key Capabilities</h2>
+<ul class="slide-content">
+<li>Disk imaging & cloning (dd, E01, raw formats)</li>
+<li>File system analysis (FAT, NTFS, exFAT, APFS, etc.)</li>
+<li>Data recovery & carving (even from damaged drives)</li>
+<li>Hex-level inspection & editing</li>
+<li>Timeline & artifact analysis</li>
+<li>Hash database matching (NSRL, custom)</li>
+</ul>
+</div>
+<!-- Slide 4 – Forensic Imaging -->
+<div id="slide-4" class="slide">
+<h2 class="slide-title">Forensic Imaging</h2>
+<ul class="slide-content">
+<li>Acquire exact bit-by-bit copies of storage media</li>
+<li>Supports partial imaging for damaged drives</li>
+<li>Automatic hash verification (MD5, SHA1, SHA256)</li>
+<li>Preserves chain of custody</li>
+</ul>
+</div>
+<!-- Slide 5 – File System & Data Analysis -->
+<div id="slide-5" class="slide">
+<h2 class="slide-title">File System & Data Analysis</h2>
+<ul class="slide-content">
+<li>Recovers deleted files and directories</li>
+<li>Identifies hidden or encrypted files</li>
+<li>Analyzes slack space and unallocated space</li>
+<li>Detects suspicious activity through metadata</li>
+</ul>
+</div>
+<!-- Slide 6 – Memory & Performance -->
+<div id="slide-6" class="slide">
+<h2 class="slide-title">Memory & Performance</h2>
+<ul class="slide-content">
+<li>Runs smoothly on modest hardware</li>
+<li>Portable — can be run from USB drives</li>
+<li>Processes large datasets faster than many competitors</li>
+</ul> </div>
+<!-- Slide 7 – Automation & Reporting -->
+<div id="slide-7" class="slide">
+<h2 class="slide-title">Automation & Reporting</h2>
+<ul class="slide-content">
+<li>Supports scripting and batch processing</li>
+<li>Generates court-admissible reports</li>
+<li>Customizable reporting formats (HTML, PDF, CSV)</li>
+<li>Evidence tagging for quick referencing</li>
+</ul>
+</div>
+<!-- Slide 8 – Advantages -->
+<div id="slide-8" class="slide">
+<h2 class="slide-title">Advantages</h2>
+<ul class="slide-content">
+<li>Extremely fast & resource-efficient</li>
+<li>Supports a wide range of file systems & formats</li>
+<li>Strong forensic integrity</li>
+<li>Suitable for both field & lab investigations</li>
+</ul>
+</div>
+<!-- Slide 9 – Limitations -->
+<div id="slide-9" class="slide">
+<h2 class="slide-title">Limitations</h2>
+<ul class="slide-content">
+<li>Steep learning curve for beginners</li>
+<li>Commercial license cost</li>
+<li>Interface more functional than modern-looking</li>
+</ul>
+</div>
+<!-- Slide 10 – Conclusion -->
+<div id="slide-10" class="slide">
+<h2 class="slide-title">Conclusion</h2>
+<ul class="slide-content">
+<li>X-Ways Forensics is a top choice for professionals needing speed +
+precision</li>
+<li>Ideal for both small-scale and large-scale forensic investigations</li>
+<li>Balances power, efficiency, and accuracy</li>
+</ul>
+</div>
+</div>
+<div class="navigation-buttons">
+<button id="prevBtn" class="nav-button">Previous</button> <button id="nextBtn" class="nav-button">Next</button>
+</div>
+<script>
+// Get all slide elements
+const slides = document.querySelectorAll('.slide');
+// Initialize current slide index
+let currentSlideIndex = 0;
+// Get navigation buttons
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+/**
+* Hides all slides and shows the slide at the given index.
+* @param {number} index - The index of the slide to show.
+*/
+function showSlide(index) {
+// Hide all slides by removing 'active' class
+slides.forEach((slide, i) => {
+slide.classList.remove('active');
+// For a smooth transition, set opacity to 0 when not active
+slide.style.opacity = '0';
+slide.style.zIndex = '1'; // Ensure hidden slides are behind the active one
+});
+// Show the current slide by adding 'active' class
+slides[index].classList.add('active');
+// Animate opacity for the active slide
+slides[index].style.opacity = '1';
+slides[index].style.zIndex = '2'; // Bring active slide to front
+// Enable/disable navigation buttons based on current slide index
+prevBtn.disabled = currentSlideIndex === 0; // Disable 'Previous' on the first slide
+nextBtn.disabled = currentSlideIndex === slides.length - 1; // Disable 'Next' on the
+last slide
+}
+/**
+* Moves to the next slide.
+*/
+function nextSlide() {
+if (currentSlideIndex < slides.length - 1) {
+currentSlideIndex++;
+showSlide(currentSlideIndex);
+}
+} /**
+* Moves to the previous slide.
+*/
+function prevSlide() {
+if (currentSlideIndex > 0) {
+currentSlideIndex--;
+showSlide(currentSlideIndex);
+}
+}
+// Add event listeners to navigation buttons
+prevBtn.addEventListener('click', prevSlide);
+nextBtn.addEventListener('click', nextSlide);
+// Show the first slide when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+showSlide(currentSlideIndex);
+});
+</script>
+</body>
+</html>
